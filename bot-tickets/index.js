@@ -111,7 +111,7 @@ db.exec(`
 
 // Insere opções padrão se não existirem
 const opcoesCheck = db.prepare('SELECT COUNT(*) as total FROM opcoes').get();
-if (opcoesCheck.total === 0) {
+if (!opcoesCheck || opcoesCheck.total === 0) {
   const opcoesPadrao = [
     { nome: 'Ajuda', emoji: '🆘', descricao: 'Precisa de ajuda?', ordem: 1 },
     { nome: 'Financeiro', emoji: '💰', descricao: 'Atendimento financeiro', ordem: 2 },
@@ -872,7 +872,7 @@ client.on('interactionCreate', async (interaction) => {
     const limiteTickets = parseInt(getConfig('limiteTickets', '1'));
     if (limiteTickets > 0) {
       const ticketsAbertos = db.prepare('SELECT COUNT(*) as total FROM tickets WHERE usuario_id = ? AND status = ?').get(interaction.user.id, 'aberto');
-      if (ticketsAbertos.total >= limiteTickets) {
+      if (ticketsAbertos && ticketsAbertos.total >= limiteTickets) {
         return interaction.reply({ content: '⚠️ Você já possui um ticket aberto!', ephemeral: true });
       }
     }

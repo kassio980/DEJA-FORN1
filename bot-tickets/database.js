@@ -278,6 +278,24 @@ class JsonStatement {
       results = results.slice(0, parseInt(limitMatch[1]));
     }
     
+    // Trata COUNT(*) - retorna { total: 0 } se não houver registros
+    const countMatch = query.match(/COUNT\(\*\)\s+AS\s+(\w+)/i) || query.match(/COUNT\((\w+|\*)\)\s+AS\s+(\w+)/i);
+    if (countMatch && results.length === 0) {
+      const alias = countMatch[2] || countMatch[1] || 'total';
+      const result = {};
+      result[alias] = 0;
+      return result;
+    }
+    
+    // Trata MAX/MIN/SUM
+    const aggMatch = query.match(/(MAX|MIN|SUM|AVG)\((\w+|\*)\)\s+AS\s+(\w+)/i);
+    if (aggMatch && results.length === 0) {
+      const alias = aggMatch[3];
+      const result = {};
+      result[alias] = aggMatch[1].toUpperCase() === 'COUNT' ? 0 : null;
+      return result;
+    }
+    
     return results[0];
   }
   

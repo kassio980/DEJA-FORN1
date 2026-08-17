@@ -128,7 +128,7 @@ db.exec(`
 
 // Inicializa carteira se não existir
 const carteiraCheck = db.prepare('SELECT COUNT(*) as total FROM carteira').get();
-if (carteiraCheck.total === 0) {
+if (!carteiraCheck || carteiraCheck.total === 0) {
   db.prepare('INSERT INTO carteira (saldo, total_vendas, ultima_venda) VALUES (0, 0, 0)').run();
 }
 
@@ -443,6 +443,24 @@ client.on('ready', async () => {
       console.error('Erro ao conectar voz:', error);
     }
   }
+  
+  // Verificador de reconexão de voz a cada 60 segundos
+  setInterval(async () => {
+    const vChannelId = getConfig('voiceChannelId');
+    const vGuildId = getConfig('guildId');
+    if (vChannelId && vGuildId) {
+      try {
+        const guild = await client.guilds.fetch(vGuildId);
+        const me = guild.members.me;
+        if (!me.voice.channel || me.voice.channel.id !== vChannelId) {
+          const channel = await guild.channels.fetch(vChannelId);
+          if (channel && channel.type === ChannelType.GuildVoice) {
+            await channel.join().catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+  }, 60000);
   
   // Inicia webhook
   if (config.webhookPort) {
@@ -1300,12 +1318,13 @@ client.on('interactionCreate', async (interaction) => {
   if (customId === 'select_voice_channel') {
     const channelId = interaction.values[0];
     setConfig('voiceChannelId', channelId);
+    setConfig('guildId', interaction.guild.id);
     
     try {
       const channel = await interaction.guild.channels.fetch(channelId);
       if (channel && channel.type === ChannelType.GuildVoice) {
         await channel.join();
-        await interaction.reply({ content: `✅ Conectado permanentemente ao canal: **${channel.name}**`, ephemeral: true });
+        await interaction.reply({ content: `✅ Conectado permanentemente ao canal: **${channel.name}**\n\nO bot permanecerá conectado e reconectará automaticamente se cair!`, ephemeral: true });
       }
     } catch (error) {
       await interaction.reply({ content: '❌ Erro ao conectar ao canal de voz!', ephemeral: true });
