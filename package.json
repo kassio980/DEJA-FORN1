@@ -1,0 +1,21 @@
+{
+  "name": "deja-forn-completo",
+  "version": "2.0.0",
+  "description": "DEJA FORN - 4 Bots Discord em um único serviço",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "install:all": "bash install.sh"
+  },
+  "dependencies": {
+    "discord.js": "^14.15.3",
+    "axios": "^1.7.2",
+    "qrcode": "^1.5.3",
+    "express": "^4.19.2",
+    "body-parser": "^1.20.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

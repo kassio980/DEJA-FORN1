@@ -1,0 +1,97 @@
+# ============================================================
+#  Render Blueprint - DEJA FORN (4 Bots em 1 Serviço ÚNICO)
+# ============================================================
+# Como usar:
+# 1. Suba este repositório para o GitHub
+# 2. Acesse https://dashboard.render.com/blueprints
+# 3. Clique em "New Blueprint Instance"
+# 4. Conecte seu repositório
+# 5. Preencha as variáveis de ambiente quando solicitado
+# ============================================================
+
+services:
+  # ==========================================================
+  # 🚀 SERVIÇO ÚNICO - Todos os 4 bots rodando juntos
+  # ==========================================================
+  - type: web
+    name: deja-forn-completo
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      # ======================================================
+      # 🤖 BOT 1: Bot de Vendas (prefixo VENDAS_)
+      # ======================================================
+      - key: VENDAS_BOT_TOKEN
+        sync: false
+      - key: VENDAS_CLIENT_ID
+        sync: false
+      - key: VENDAS_ASAAS_API_KEY
+        sync: false
+      - key: VENDAS_ASAAS_BASE_URL
+        value: https://www.asaas.com/api/v3
+      - key: VENDAS_OWNER_IDS
+        value: 1495523007798706197,1504181533353705675
+      - key: VENDAS_WEBHOOK_SECRET
+        sync: false
+
+      # ======================================================
+      # 👋 BOT 2: Bot de Boas Vindas (prefixo BOAS_)
+      # ======================================================
+      - key: BOAS_BOT_TOKEN
+        sync: false
+      - key: BOAS_CLIENT_ID
+        sync: false
+
+      # ======================================================
+      # 🎫 BOT 3: Bot de Tickets (prefixo TICKETS_)
+      # ======================================================
+      - key: TICKETS_BOT_TOKEN
+        sync: false
+      - key: TICKETS_CLIENT_ID
+        sync: false
+
+      # ======================================================
+      # 📋 BOT 4: Bot de Clonagem (prefixo CLONAGEM_)
+      # ======================================================
+      - key: CLONAGEM_BOT_TOKEN
+        sync: false
+      - key: CLONAGEM_CLIENT_ID
+        sync: false
+
+# ============================================================
+# ℹ️ INFORMAÇÕES IMPORTANTES:
+# ============================================================
+#
+# 1. TODOS OS 4 BOTS em um ÚNICO serviço! Mais barato e simples.
+#
+# 2. VARIÁVEIS COM sync: false: Você precisará preencher manualmente
+#    durante o deploy no painel do Render.
+#
+# 3. PREFIXOS: Cada bot tem suas variáveis com um prefixo:
+#    - VENDAS_     → Bot de Vendas
+#    - BOAS_       → Bot de Boas Vindas
+#    - TICKETS_    → Bot de Tickets
+#    - CLONAGEM_   → Bot de Clonagem
+#
+# 4. HEALTH CHECK: O serviço responde em '/' com o status de todos os bots.
+#
+# 5. WEBHOOK DA ASAAS (Bot de Vendas):
+#    Após o deploy, sua URL será algo como:
+#    https://deja-forn-completo.onrender.com
+#    
+#    O webhook interno do bot de vendas roda em uma porta separada.
+#    Para o webhook funcionar corretamente no Render, você precisará
+#    fazer um setup especial. Leia o RENDER.md para mais detalhes.
+#
+#    Alternativa simples: Use o bot de vendas localmente ou em outro
+#    serviço, e mantenha os outros 3 aqui.
+#
+# 6. PLANO FREE: Dorme após 15 minutos. Use UptimeRobot para manter acordado.
+#
+# 7. REINÍCIO AUTOMÁTICO: Se qualquer bot cair, ele reinicia sozinho em 5s.
+#
+# ============================================================

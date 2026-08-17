@@ -1,0 +1,19 @@
+{
+  "name": "bot-vendas-deja-forn",
+  "version": "2.0.0",
+  "description": "Bot de Vendas Discord Premium - Pix via Asaas",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.15.3",
+    "axios": "^1.7.2",
+    "qrcode": "^1.5.3",
+    "express": "^4.19.2",
+    "body-parser": "^1.20.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

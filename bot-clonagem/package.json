@@ -1,0 +1,15 @@
+{
+  "name": "bot-clonagem-deja-forn",
+  "version": "1.0.0",
+  "description": "Bot de Clonagem de Servidores Discord",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.15.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

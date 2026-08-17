@@ -1,0 +1,13 @@
+{
+  "token": "SEU_TOKEN_DISCORD_AQUI",
+  "clientId": "SEU_CLIENT_ID_AQUI",
+  "prefix": "/",
+  "asaasApiKey": "SUA_API_KEY_ASAAS_AQUI",
+  "asaasBaseUrl": "https://www.asaas.com/api/v3",
+  "webhookPort": 3000,
+  "webhookSecret": "UM_SEGREDO_SEGURO_PARA_WEBHOOK",
+  "ownerIds": [
+    "1495523007798706197",
+    "1504181533353705675"
+  ]
+}
