@@ -129,7 +129,6 @@ function startBot(botInfo) {
 
 // Servidor HTTP de health check para o Render + Proxy para webhook da Asaas
 const PORT = process.env.PORT || 3000;
-const http = require('http');
 
 const healthServer = http.createServer((req, res) => {
   // Proxy para o webhook do bot de vendas
